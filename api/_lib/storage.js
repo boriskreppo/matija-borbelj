@@ -18,15 +18,22 @@ async function blob() {
   return import('@vercel/blob'); // lazy — local dev needs no node_modules
 }
 
+// Public URL of the manifest, built from the store id so reads never need
+// list() — list() is a metered "advanced operation" and ran on every page view.
+function manifestUrl() {
+  // token format: vercel_blob_rw_<storeId>_<secret>
+  const id = process.env.BLOB_READ_WRITE_TOKEN.split('_')[3]
+    || (process.env.BLOB_STORE_ID || '').replace(/^store_/, '');
+  return `https://${id.toLowerCase()}.public.blob.vercel-storage.com/${MANIFEST_PATH}`;
+}
+
 export async function readManifest() {
   if (useBlob) {
-    const { list } = await blob();
-    const { blobs } = await list({ prefix: MANIFEST_PATH });
-    const entry = blobs.find(b => b.pathname === MANIFEST_PATH);
-    if (!entry) return { ...EMPTY_MANIFEST };
     // cache-busting query — blob CDN caches aggressively
-    const res = await fetch(`${entry.url}?v=${Date.now()}`);
-    if (!res.ok) return { ...EMPTY_MANIFEST };
+    const res = await fetch(`${manifestUrl()}?v=${Date.now()}`);
+    if (res.status === 404) return { ...EMPTY_MANIFEST }; // nothing saved yet
+    // fail loudly: an empty list here could be saved over the real one
+    if (!res.ok) throw new Error(`Manifest read failed: ${res.status}`);
     return res.json();
   }
   try {

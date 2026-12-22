@@ -35,7 +35,7 @@ function buildSlides() {
     const img = document.createElement('img');
     img.className = 'hero-slide' + (i === 0 ? ' is-active' : '');
     img.src = src;
-    img.alt = '';
+    img.alt = 'Photo by Matija Borbelj';
     img.draggable = false;
     hero.appendChild(img);
     return img;

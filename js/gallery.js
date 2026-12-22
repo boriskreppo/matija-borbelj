@@ -16,7 +16,7 @@ const gallery = document.querySelector('.gallery');
   photos.forEach((p, i) => {
     const img = document.createElement('img');
     img.src = p.url;
-    img.alt = '';
+    img.alt = 'Photo by Matija Borbelj';
     img.draggable = false;
     if (p.w && p.h) {
       img.width = p.w;

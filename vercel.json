@@ -1,5 +1,39 @@
 {
   "framework": null,
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "matija-borbelj.vercel.app"
+        }
+      ],
+      "destination": "https://www.matijaborbelj.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "matija-borbelj-boris-kreppo.vercel.app"
+        }
+      ],
+      "destination": "https://www.matijaborbelj.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/info",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/info",
+      "permanent": true
+    }
+  ]
 }

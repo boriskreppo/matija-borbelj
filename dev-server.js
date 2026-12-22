@@ -47,6 +47,8 @@ const MIME = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml',
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
@@ -63,6 +65,7 @@ http.createServer(async (req, res) => {
   if (filePath.includes('..') || path.basename(filePath).startsWith('.')) {
     res.writeHead(403); return res.end('Forbidden');
   }
+  if (!path.extname(filePath)) filePath += '.html'; // mirror Vercel cleanUrls
   const abs = path.join(ROOT, filePath);
   try {
     const data = await fs.readFile(abs);
