@@ -2,7 +2,7 @@
 // Photos come from the CMS manifest (gallery section); the
 // hardcoded imgs in work.html stay as fallback for local preview.
 // Desktop: wheel → smooth horizontal scroll (lerp).
-// Mobile: Lenis smooth vertical scroll.
+// Mobile: native horizontal swipe.
 
 const gallery = document.querySelector('.gallery');
 
@@ -25,6 +25,9 @@ const gallery = document.querySelector('.gallery');
     if (p.scale && p.scale !== 100) {
       img.style.setProperty('--photo-scale', p.scale / 100);
     }
+    if (p.scaleMobile && p.scaleMobile !== 100) {
+      img.style.setProperty('--photo-scale-mobile', p.scaleMobile / 100);
+    }
     if (p.customWidth) {
       img.style.setProperty('--custom-width', p.customWidth);
     }
@@ -34,25 +37,6 @@ const gallery = document.querySelector('.gallery');
   targetX = 0;
   gallery.scrollLeft = 0;
 })();
-
-// ── Mobile: Lenis smooth vertical scroll ──
-let lenis = null;
-
-function initLenis() {
-  if (lenis) { lenis.destroy(); lenis = null; }
-  if (window.innerWidth <= 768) {
-    lenis = new Lenis({ duration: 1.2 });
-  }
-}
-
-function raf(time) {
-  if (lenis) lenis.raf(time);
-  requestAnimationFrame(raf);
-}
-
-initLenis();
-requestAnimationFrame(raf);
-window.addEventListener('resize', initLenis);
 
 // ── Desktop: smooth horizontal gallery scroll (lerp) ──
 let targetX = 0;

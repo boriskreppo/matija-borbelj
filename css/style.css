@@ -591,25 +591,17 @@ a {
     text-transform: uppercase;
   }
 
-  /* ── work ── */
-  .page-work {
-    height: auto;
-    overflow: visible;
-    display: block;
-  }
-
+  /* ── work — horizontal swipe strip ── */
   .gallery {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    overflow: visible;
+    gap: 40px;
     padding: 87px var(--pad-m) 40px;
     /* 71 bar + 16 */
+    overscroll-behavior-x: contain;
   }
 
   .gallery img {
-    width: 100%;
+    /* per-photo size from the admin panel; 100% = 60vw, 150% = full width */
+    width: min(calc(60vw * var(--photo-scale-mobile, 1)), calc(100vw - 2 * var(--pad-m)));
   }
 
   /* ── info ── */

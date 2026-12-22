@@ -244,15 +244,57 @@
       min-width: 0;
     }
 
+    .photo-info,
+    .photo-sizes {
+      display: contents;
+    }
+
+    /* gallery rows: name + date | desktop size | mobile size */
     .photo-meta.has-width-field {
-      grid-template-columns: 1.2fr 0.8fr 1.2fr;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 0;
+      padding: 0 0 0 24px;
+    }
+
+    .has-width-field .photo-info {
+      display: block;
+      min-width: 0;
+      padding-right: 16px;
+    }
+
+    .has-width-field .photo-info .photo-field-label {
+      display: none;
+    }
+
+    .has-width-field .photo-info .photo-field + .photo-field {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .has-width-field .photo-info .photo-field + .photo-field .photo-field-value {
+      font-size: inherit;
+    }
+
+    .photo-size {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 0 16px;
+      border-left: 1px solid var(--border);
+    }
+
+    /* closing divider after mobile, then breathing room before hide/delete */
+    .photo-size:last-child {
+      border-right: 1px solid var(--border);
+      margin-right: 40px;
     }
 
     .photo-scale-control {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 2px;
+      gap: 6px;
     }
 
     .photo-scale-btn {
@@ -260,8 +302,10 @@
       border: 1px solid var(--border);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 3px 8px;
+      font-size: 16px;
+      line-height: 1;
+      width: 28px;
+      height: 28px;
       cursor: pointer;
       user-select: none;
       transition: all 0.12s ease;
@@ -319,9 +363,17 @@
     .photo-actions {
       display: flex;
       align-items: center;
-      gap: 22px;
-      padding-right: 24px;
+      gap: 40px;
+      padding-right: 40px;
       flex-shrink: 0;
+    }
+
+    .photo-actions .btn-delete {
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding-left: 40px;
+      border-left: 1px solid var(--border);
     }
 
     .btn-hide {
@@ -582,6 +634,275 @@
       color: var(--ink-muted);
       text-transform: uppercase;
     }
+
+    /* ── TABLET ≤ 1180px: sidebar becomes a top bar, rows get two lines ── */
+    @media (max-width: 1180px) {
+      body {
+        flex-direction: column;
+      }
+
+      .left-col {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 24px 0;
+      }
+
+      .admin-logo {
+        line-height: 46px;
+        margin-bottom: 4px;
+      }
+
+      #sidebar-nav {
+        display: flex;
+        gap: 28px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .section-item,
+      .section-item:first-of-type {
+        flex-shrink: 0;
+        justify-content: flex-start;
+        padding: 10px 0;
+        border: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      .section-item.active {
+        border-bottom-color: var(--ink);
+      }
+
+      .section-name {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      .sidebar-hint {
+        display: none;
+      }
+
+      .right-col {
+        min-height: 0;
+      }
+
+      /* "Add photo" sits next to the logo */
+      .right-top {
+        position: absolute;
+        top: 12px;
+        right: 24px;
+        height: 46px;
+        padding: 0;
+      }
+
+      .right-bottom {
+        height: 68px;
+        padding: 0 24px;
+      }
+
+      .main-header {
+        padding: 16px 24px;
+      }
+
+      .main-title {
+        font-size: 30px;
+        line-height: 34px;
+      }
+
+      .photo-list {
+        padding: 16px 24px;
+      }
+
+      .photo-row {
+        display: grid;
+        grid-template-columns: 44px 108px minmax(0, 1fr) auto;
+        grid-template-areas:
+          "handle thumb info actions"
+          "handle sizes sizes sizes";
+        height: auto;
+      }
+
+      .drag-handle {
+        grid-area: handle;
+        width: 44px;
+        touch-action: none;
+        border-right: 1px solid var(--border);
+      }
+
+      .photo-thumb {
+        grid-area: thumb;
+        width: 96px;
+        height: 72px;
+        margin: 12px 0 12px 12px;
+      }
+
+      .photo-meta,
+      .photo-meta.has-width-field {
+        display: contents;
+      }
+
+      .photo-info {
+        display: block;
+        grid-area: info;
+        min-width: 0;
+        padding: 0 16px;
+      }
+
+      .photo-info .photo-field-label,
+      .has-width-field .photo-info .photo-field-label {
+        display: none;
+      }
+
+      .photo-info .photo-field + .photo-field {
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      .photo-info .photo-field + .photo-field .photo-field-value {
+        font-size: inherit;
+      }
+
+      .photo-sizes {
+        display: flex;
+        grid-area: sizes;
+        border-top: 1px solid var(--border);
+      }
+
+      .photo-size,
+      .photo-size:last-child {
+        flex: 1;
+        margin: 0;
+        padding: 10px 8px;
+        border: none;
+      }
+
+      .photo-size + .photo-size {
+        border-left: 1px solid var(--border);
+      }
+
+      .photo-scale-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .photo-actions {
+        grid-area: actions;
+        gap: 24px;
+        padding-right: 24px;
+      }
+
+      .photo-actions .btn-delete {
+        padding-left: 24px;
+      }
+    }
+
+    /* ── PHONE ≤ 600px: actions drop to their own line ── */
+    @media (max-width: 600px) {
+      .left-col {
+        padding: 10px 16px 0;
+      }
+
+      .admin-logo {
+        font-size: 14px;
+      }
+
+      .admin-logo span {
+        display: none;
+      }
+
+      #sidebar-nav {
+        gap: 20px;
+      }
+
+      .section-name {
+        font-size: 14px;
+      }
+
+      .section-count {
+        font-size: 12px;
+      }
+
+      .right-top {
+        top: 10px;
+        right: 16px;
+      }
+
+      .btn {
+        height: 40px;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+
+      .main-header {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+
+      .main-title {
+        font-size: 24px;
+        line-height: 28px;
+      }
+
+      .main-count {
+        font-size: 13px;
+      }
+
+      .photo-list {
+        padding: 12px 16px;
+      }
+
+      .right-bottom {
+        padding: 0 16px;
+      }
+
+      .photo-row {
+        grid-template-columns: 36px 90px minmax(0, 1fr);
+        grid-template-areas:
+          "handle thumb info"
+          "handle sizes sizes"
+          "handle actions actions";
+      }
+
+      .drag-handle {
+        width: 36px;
+      }
+
+      .photo-thumb {
+        width: 80px;
+        height: 60px;
+        margin: 10px 0 10px 10px;
+      }
+
+      .photo-info {
+        padding: 0 12px;
+      }
+
+      .photo-actions {
+        gap: 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .photo-actions .btn-hide {
+        flex: 1;
+        height: 44px;
+      }
+
+      .photo-actions .btn-delete {
+        flex: 1;
+        justify-content: center;
+        height: 44px;
+        padding: 0;
+      }
+
+      .modal {
+        padding: 24px;
+      }
+    }
+
+    .modal {
+      max-width: calc(100vw - 32px);
+    }
   </style>
 </head>
 
@@ -771,6 +1092,7 @@
           </div>
           <img class="photo-thumb" src="${photo.url}" alt="" loading="lazy" />
           <div class="photo-meta${currentSection === 'gallery' ? ' has-width-field' : ''}">
+            <div class="photo-info">
             <div class="photo-field">
               <span class="photo-field-label">Image name</span>
               <span class="photo-field-value">${photo.name}</span>
@@ -779,18 +1101,19 @@
               <span class="photo-field-label">Date uploaded</span>
               <span class="photo-field-value">${photo.date}</span>
             </div>
-            ${currentSection === 'gallery' ? `
-            <div class="photo-field" style="display: flex; flex-direction: column; align-items: center;">
-              <span class="photo-field-label">Size scale</span>
+            </div>
+            ${currentSection === 'gallery' ? `<div class="photo-sizes">${SCALE_FIELDS.map(({ key, label }) => `
+            <div class="photo-size">
+              <span class="photo-field-label">${label}</span>
               <div class="photo-scale-control">
-                <button type="button" class="photo-scale-btn" onclick="changeScale('${photo.id}', -10)">- 10%</button>
+                <button type="button" class="photo-scale-btn" aria-label="Smaller" onclick="changeScale('${photo.id}', '${key}', -10)">−</button>
                 <div class="photo-scale-info">
-                  <span class="photo-scale-percent">${photo.scale || 100}%</span>
+                  <span class="photo-scale-percent" data-key="${key}">${photo[key] || 100}%</span>
                 </div>
-                <button type="button" class="photo-scale-btn" onclick="changeScale('${photo.id}', 10)">+ 10%</button>
+                <button type="button" class="photo-scale-btn" aria-label="Bigger" onclick="changeScale('${photo.id}', '${key}', 10)">+</button>
               </div>
             </div>
-            ` : ''}
+            `).join('')}</div>` : ''}
           </div>
           <div class="photo-actions">
             <button class="btn-hide${photo.hidden ? ' is-hidden' : ''}" onclick="toggleHide('${photo.id}')">
@@ -824,19 +1147,22 @@
     }
 
     // ── PHOTO ACTIONS ─────────────────────────────────────────
-    function changeScale(id, amount) {
+    // mobile tops out at 150% — that already fills the phone's width
+    const SCALE_FIELDS = [
+      { key: 'scale', label: 'Desktop', max: 300 },
+      { key: 'scaleMobile', label: 'Mobile', max: 150 },
+    ];
+
+    function changeScale(id, key, amount) {
       const p = getPhotos().find(p => p.id === id);
       if (!p) return;
-      let scale = p.scale !== undefined ? Number(p.scale) : 100;
-      scale = Math.max(10, Math.min(300, scale + amount));
-      p.scale = scale;
+      const { max } = SCALE_FIELDS.find(f => f.key === key);
+      const scale = Math.max(10, Math.min(max, Number(p[key] || 100) + amount));
+      p[key] = scale;
       markDirty();
 
-      const row = document.querySelector(`.photo-row[data-id="${id}"]`);
-      if (row) {
-        const percentEl = row.querySelector('.photo-scale-percent');
-        if (percentEl) percentEl.textContent = `${scale}%`;
-      }
+      const percentEl = document.querySelector(`.photo-row[data-id="${id}"] .photo-scale-percent[data-key="${key}"]`);
+      if (percentEl) percentEl.textContent = `${scale}%`;
     }
 
     function toggleHide(id) {

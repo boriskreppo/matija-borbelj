@@ -85,6 +85,7 @@ export async function handleManifest(req, res) {
       hidden: !!p.hidden,
       customWidth: p.customWidth ? String(p.customWidth) : '',
       scale: Number(p.scale) || 100,
+      scaleMobile: Number(p.scaleMobile) || 100,
     })).filter(p => p.id && p.url);
   }
   await writeManifest(manifest);
